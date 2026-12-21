@@ -1,0 +1,4 @@
+# Built binaries
+claude-bedrock-proxy
+bin/
+dist/

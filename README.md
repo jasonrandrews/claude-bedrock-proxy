@@ -4,13 +4,29 @@ A lightweight, single-binary HTTP proxy that translates Anthropic Messages API r
 
 ## Install
 
+### Download Pre-Built Binary (Recommended)
+
+Download the latest static binary from [GitHub Releases](https://github.com/jasonrandrews/claude-bedrock-proxy/releases/latest) (no Go or runtime dependencies required):
+
+```bash
+# Arm64 Linux (AWS Graviton, Raspberry Pi, etc.)
+curl -fLo claude-bedrock-proxy \
+  https://github.com/jasonrandrews/claude-bedrock-proxy/releases/latest/download/claude-bedrock-proxy-linux-arm64
+chmod +x claude-bedrock-proxy
+sudo mv claude-bedrock-proxy /usr/local/bin/
+```
+
+`linux-amd64` and `darwin-arm64` binaries are also attached to each release.
+
+### Install with Go
+
 If Go is installed on the target machine:
 
 ```bash
 go install github.com/jasonrandrews/claude-bedrock-proxy@latest
 ```
 
-Or build a static Arm64 Linux binary (zero runtime dependencies) and copy it to any Arm64 Linux system (e.g. `/usr/local/bin/claude-bedrock-proxy`):
+### Build from Source
 
 ```bash
 CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o claude-bedrock-proxy .
@@ -20,6 +36,15 @@ Or simply:
 
 ```bash
 make build-static
+```
+
+### Cutting a Release
+
+Push a `v*` tag to trigger `.github/workflows/release.yml`, which runs tests and publishes static binaries + `SHA256SUMS.txt` to GitHub Releases:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
 ## Requirements on Target Machine
